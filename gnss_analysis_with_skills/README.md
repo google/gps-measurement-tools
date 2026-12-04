@@ -22,11 +22,8 @@ This work accompanies the paper and presentation delivered at
 > **"Months to Minutes: Creating GNSS Analysis Tools at the Speed of AI"** \
 > *Frank van Diggelen, Sean Barbeau, Jennifer Wang, Mohammed Khider, Imad
 > Fattouch, and Dave Orendorff* \
-> 📄
-> **[Read the Paper](https://docs.google.com/document/d/1KNs89wFUSbWoLcYaDPPVcN1nikrmeplu/edit?resourcekey=0-38bv4m3HwRJXHA-oLZfrBA#heading=h.tjcq8xng031f)**
-> | 📊
-> **[View the Presentation](https://docs.google.com/presentation/d/1-0uRvBQ_vASOPaOEq_a07zA0IjVH78d1aK6ky5SFwXY/edit?slide=id.g3fb175d651a_32_16#slide=id.g3fb175d651a_32_16)**
-> | 🌐
+> 📄 **[Read the Paper (PDF)](ion_gnss_2026_paper.pdf)** | 📊
+> **[View the Presentation (PDF)](ion_gnss_2026_slides.pdf)** | 🌐
 > **[Official Listing](https://www.ion.org/gnss/abstracts.cfm?paperID=17137)**
 
 --------------------------------------------------------------------------------
@@ -119,11 +116,13 @@ Metric                 | Baseline LLM (No Skills) | LLM + AI Skills    | Improve
 
 ## 📁 Repository Structure
 
-File                                                                         | Description
-:--------------------------------------------------------------------------- | :----------
-[`gnss_analysis_with_skills.ipynb`](gnss_analysis_with_skills.ipynb)         | **Interactive Colab Notebook**: Pre-loaded with 4 modular AI Custom Instructions in `metadata.colab.aiContexts`.
-[`SKILL.md`](SKILL.md)                                                       | **Universal Agent Skill**: Complete domain specification with YAML frontmatter for AI coding assistants.
-[`10_epoch_test.txt`](10_epoch_test.txt)                                     | **Sample Benchmark Dataset**: 10-epoch raw Android `GnssLogger` measurement log from a Google Pixel 10 under open sky.
+File                                                                 | Description
+:------------------------------------------------------------------- | :----------
+[`gnss_analysis_with_skills.ipynb`](gnss_analysis_with_skills.ipynb) | **Interactive Colab Notebook**: Pre-loaded with 4 modular AI Custom Instructions in `metadata.colab.aiContexts`.
+[`SKILL.md`](SKILL.md)                                               | **Universal Agent Skill**: Complete domain specification with YAML frontmatter for AI coding assistants.
+[`10_epoch_test.txt`](10_epoch_test.txt)                             | **Sample Benchmark Dataset**: 10-epoch raw Android `GnssLogger` measurement log from a Google Pixel 10 under open sky.
+[`ion_gnss_2026_paper.pdf`](ion_gnss_2026_paper.pdf)                 | **ION GNSS+ 2026 Paper**: Full conference paper PDF, *"Months to Minutes: Creating GNSS Analysis Tools at the Speed of AI"*.
+[`ion_gnss_2026_slides.pdf`](ion_gnss_2026_slides.pdf)               | **ION GNSS+ 2026 Presentation**: Conference presentation slides PDF.
 
 --------------------------------------------------------------------------------
 
@@ -224,10 +223,9 @@ GNSS+ 2026 paper:
 
 *   **Official Conference Abstract**:
     [ION Paper ID 17137](https://www.ion.org/gnss/abstracts.cfm?paperID=17137)
-*   **Full Paper**:
-    [Google Docs Link](https://docs.google.com/document/d/1KNs89wFUSbWoLcYaDPPVcN1nikrmeplu/edit?resourcekey=0-38bv4m3HwRJXHA-oLZfrBA#heading=h.tjcq8xng031f)
+*   **Full Paper**: [`ion_gnss_2026_paper.pdf`](ion_gnss_2026_paper.pdf)
 *   **Presentation Slides**:
-    [Google Slides Link](https://docs.google.com/presentation/d/1-0uRvBQ_vASOPaOEq_a07zA0IjVH78d1aK6ky5SFwXY/edit?slide=id.g3fb175d651a_32_16#slide=id.g3fb175d651a_32_16)
+    [`ion_gnss_2026_slides.pdf`](ion_gnss_2026_slides.pdf)
 *   **Android GNSS Tools**: [https://g.co/gnsstools](https://g.co/gnsstools)
 
 --------------------------------------------------------------------------------
