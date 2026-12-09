@@ -60,7 +60,7 @@ gpsEph = repmat(gpsEph,1,numEph);
 %RINEX defines the format in terms of numbers of characters, so that's how we
 %read it, e.g. "gpsEph(j).PRN   = str2num(line(1:2));" and so on
 for j = 1:numEph
-   line         = fgetl(fidEph);
+   line         = getRinexLine(fidEph);
    gpsEph(j).PRN   = str2num(line(1:2));
    %NOTE: we use str2num, not str2double, since str2num handles 'D' for exponent
 
@@ -87,43 +87,43 @@ for j = 1:numEph
    gpsEph(j).af1   = str2num(line(42:60));
    gpsEph(j).af2   = str2num(line(61:79));
    
-   line = fgetl(fidEph);
+   line = getRinexLine(fidEph);
    gpsEph(j).IODE  = str2num(line(4:22));
    gpsEph(j).Crs   = str2num(line(23:41));
    gpsEph(j).Delta_n = str2num(line(42:60));
    gpsEph(j).M0    = str2num(line(61:79));
    
-   line = fgetl(fidEph);
+   line = getRinexLine(fidEph);
    gpsEph(j).Cuc   = str2num(line(4:22));
    gpsEph(j).e     = str2num(line(23:41));
    gpsEph(j).Cus   = str2num(line(42:60));
    gpsEph(j).Asqrt = str2num(line(61:79));
 
-   line=fgetl(fidEph);
+   line=getRinexLine(fidEph);
    gpsEph(j).Toe   = str2num(line(4:22));
    gpsEph(j).Cic   = str2num(line(23:41));
    gpsEph(j).OMEGA = str2num(line(42:60));
    gpsEph(j).Cis   = str2num(line(61:79));
 
-   line = fgetl(fidEph); 
+   line = getRinexLine(fidEph);
    gpsEph(j).i0        =  str2num(line(4:22));
    gpsEph(j).Crc       = str2num(line(23:41));
    gpsEph(j).omega     = str2num(line(42:60));
    gpsEph(j).OMEGA_DOT = str2num(line(61:79));
    
-   line = fgetl(fidEph);
+   line = getRinexLine(fidEph);
    gpsEph(j).IDOT      = str2num(line(4:22));
    gpsEph(j).codeL2    = str2num(line(23:41));
    gpsEph(j).GPS_Week  = str2num(line(42:60));
    gpsEph(j).L2Pdata   = str2num(line(61:79));
 
-   line = fgetl(fidEph);
+   line = getRinexLine(fidEph);
    gpsEph(j).accuracy  = str2num(line(4:22));
    gpsEph(j).health    = str2num(line(23:41));
    gpsEph(j).TGD       = str2num(line(42:60));
    gpsEph(j).IODC      = str2num(line(61:79));
    
-   line = fgetl(fidEph);
+   line = getRinexLine(fidEph);
    gpsEph(j).ttx           = str2num(line(4:22));
    gpsEph(j).Fit_interval  = str2num(line(23:41));
 end
@@ -157,11 +157,12 @@ while 1
     line = fgetl(fidEph);
     if line == -1, 
         break;  
-    elseif length(line)~=79
-        %use this opportunity to check line is the right length
-        %because in the rest of ReadRinexNav we depend on line being this length
-        error('Incorrect line length encountered in RINEX file'); 
+    elseif length(line)>79
+        %trailing fields must fit in 79 chars; longer means a malformed record
+        error('Incorrect line length encountered in RINEX file');
     end
+    %lines shorter than 79 chars are legal when trailing fields are omitted;
+    %they are padded in the record read loop below
 end;
 %check that we read the expected number of lines:
 if rem(numEph,8)~=0
@@ -241,6 +242,21 @@ gpsEph.Fit_interval= 0;
 end %end of function InitializeEph
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+
+function line = getRinexLine(fid)
+%% read one navigation record line and pad it to the fixed 79-char width
+% RINEX allows trailing blank fields to be omitted, so lines from real
+% IGS/CDDIS files are often shorter than 79 characters. Fixed-width parsing
+% below indexes up to column 79, so pad with blanks when a line is short.
+line = fgetl(fid);
+if ~ischar(line)
+    line = '';
+end
+if numel(line) < 79
+    line = [line, repmat(' ', 1, 79-numel(line))];
+end
+end %end of function getRinexLine
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Copyright 2016 Google Inc.
 % 
